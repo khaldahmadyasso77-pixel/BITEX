@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAQRX 2 — Council Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+:root{--bg:#05060f;--line:#ffffff1a;--p:#9475ff;--c:#54d9f5;--g:#ffb067;--mut:#8a92b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f5ff;font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),#9475ff22,transparent 60%)}
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;z-index:0;pointer-events:none;transform:perspective(500px) rotateX(68deg);transform-origin:bottom;background:linear-gradient(#9475ff44 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#54d9f544 1px,transparent 1px) 0 0/60px 60px;animation:fl 3s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+@keyframes fl{to{background-position:0 60px,0 0}}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
+.brand{font-weight:900;font-size:24px;letter-spacing:6px}.brand b{color:var(--p)}.brand i{font-style:normal;color:var(--g);font-size:13px;letter-spacing:2px;margin-left:8px}
+.st{font-size:11px;letter-spacing:3px;color:#72e5bd}
+main{max-width:1120px;margin:auto;padding:0 20px 80px}
+.hero{height:54vh;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:16px}
+.eb{color:var(--p);font-size:11px;letter-spacing:5px}
+h1{font-size:clamp(40px,8vw,92px);line-height:1;margin:10px 0;letter-spacing:-3px;background:linear-gradient(100deg,#fff,#bba5ff,#54d9f5,#ffb067,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.sub{color:var(--mut);font-size:12px;letter-spacing:3px}
+.minds{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0;perspective:1000px}
+.card{position:relative;padding:20px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#161a2eaa,#0b0e1caa);backdrop-filter:blur(14px);transform-style:preserve-3d;transition:transform .15s,border-color .3s,box-shadow .3s;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0),#ffffff1c,transparent 60%);pointer-events:none}
+.card:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--m);opacity:.6;box-shadow:0 0 18px var(--m)}
+.card .n{font-size:10px;letter-spacing:2px;color:var(--m)}
+.card h3{margin:10px 0 2px;font-size:16px;transform:translateZ(30px)}
+.card p{margin:0;font-size:11px;color:var(--mut)}
+.card.j{background:linear-gradient(145deg,#2a1f1a,#120e14)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#444;margin-right:6px}
+.card[data-r=y] .dot{background:#62e6b5;box-shadow:0 0 10px #62e6b5}
+.card[data-s=think]{border-color:var(--m);box-shadow:0 0 34px color-mix(in srgb,var(--m) 35%,transparent)}
+.card[data-s=think] .dot{background:var(--m);animation:pl .7s infinite alternate}
+.card[data-s=done]{border-color:var(--m)}.card[data-s=done] .dot{background:var(--m);box-shadow:0 0 12px var(--m)}
+.card[data-s=fail] .dot{background:#ff5d6c;box-shadow:0 0 10px #ff5d6c}
+@keyframes pl{to{transform:scale(1.9);opacity:.4}}
+.con{border:1px solid var(--line);border-radius:24px;background:#0a0d1ccc;backdrop-filter:blur(22px);box-shadow:0 30px 90px #000a;overflow:hidden}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px}
+select{background:#1b1e31;color:#fff;border:1px solid var(--line);padding:9px;border-radius:9px}
+#st{color:var(--mut);letter-spacing:2px;font-size:11px}
+.ms{min-height:200px;max-height:72vh;overflow-y:auto;padding:22px}
+.wl{text-align:center;color:var(--mut);padding:36px 10px}.wl b{color:#fff;font-size:20px}
+.msg{margin:14px 0;padding:16px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.u{background:#272044;margin-left:10%;border:1px solid #8060c944}
+.a{background:linear-gradient(145deg,#1f1a2e,#12162a);border:1px solid #ffb06755;box-shadow:0 0 40px #ffb0670d}
+.tag{font-size:10px;letter-spacing:3px;color:var(--g);margin-bottom:8px}
+pre{background:#05070f;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px;white-space:pre}
+code{font-family:ui-monospace,Menlo,monospace;color:#c8b8ff}
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#0f1324}
+summary{cursor:pointer;padding:11px 14px;font-size:12px;letter-spacing:1px}
+details div{padding:0 14px 14px;font-size:12px;color:#c1c5d5;white-space:pre-wrap;overflow-wrap:anywhere}
+.forge{margin:14px 0;border:1px solid #54d9f566;border-radius:16px;overflow:hidden;background:#05070f;box-shadow:0 0 50px #54d9f51a}
+.fb{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--c)}.fb span{flex:1}
+iframe{width:100%;height:560px;border:0;background:#fff;display:block}
+.ia{padding:16px;border-top:1px solid var(--line)}
+textarea{width:100%;min-height:80px;resize:vertical;background:#070a16;border:1px solid #30344e;border-radius:13px;color:#fff;padding:14px;font:14px Inter,system-ui;outline:none}
+textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #9475ff22}
+.ac{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}.hint{font-size:10px;color:var(--mut)}
+button{border:0;border-radius:10px;padding:11px 22px;background:linear-gradient(100deg,#7655e9,#536ee9);color:#fff;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.2)}button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,select:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+button.g{background:#ffffff14;padding:7px 12px;font-size:11px}
+footer{text-align:center;padding:30px;color:#666d85;font-size:10px;letter-spacing:2px}
+@media(max-width:760px){.minds{grid-template-columns:repeat(2,1fr)}.card.j{grid-column:1/-1}.u{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.floor,h1{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div class="floor"></div>
+<header><div class="brand">SAQR<b>X</b><i>2</i></div><div class="st">● COUNCIL ONLINE</div></header>
+<main>
+  <section class="hero">
+    <div class="eb">FIVE MINDS · ONE VERDICT</div>
+    <h1>Think beyond.</h1>
+    <div class="sub">Four minds propose. Claude judges. You get one finished answer.</div>
+  </section>
+  <section class="minds" id="minds"></section>
+  <section class="con">
+    <div class="tb"><strong>Console</strong>
+      <select id="mode" aria-label="Mode"><option value="auto">Auto — smart mode</option><option value="council">Council — all five minds</option><option value="chat">ChatGPT — direct</option></select>
+      <span id="st">READY</span></div>
+    <div class="ms" id="ms"><div class="wl"><b>What should the council build today?</b><p>Describe an app, an idea or a problem. Arabic or English.</p></div></div>
+    <div class="ia"><textarea id="q" dir="auto" placeholder="مثال: اعمل لي تطبيق لإدارة المصاريف بتصميم فخم..."></textarea>
+      <div class="ac"><span class="hint">Enter to send · Shift+Enter for a new line</span><button id="go">Convene council</button></div></div>
+  </section>
+</main>
+<footer>SAQRX 2 © 2026</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),ms=$('ms');
+const MINDS=[['chatgpt','ChatGPT','Primary mind','Ideas & structure','#4ade9a'],['google','Gemini','Research mind','Knowledge engine','#5b9dff'],['groq','Groq','Speed mind','Fast first draft','#ff6b5e'],['deepseek','DeepSeek','Reasoning mind','Deep analysis','#54d9f5'],['claude','Claude','Final judge','Picks, fixes, ships','#ffb067']];
+$('minds').innerHTML=MINDS.map(m=>`<div class="card${m[0]=='claude'?' j':''}" id="c-${m[0]}" style="--m:${m[4]}"><div class="n">${m[2]}</div><h3>${m[1]}</h3><p><i class="dot"></i>${m[3]}</p></div>`).join('');
+document.querySelectorAll('.card').forEach(c=>{
+  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*18}deg) translateZ(14px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
+  c.onmouseleave=()=>c.style.transform='';});
+
+/* ---------- 3D scene: judge core + 4 orbiting minds ---------- */
+const GL=(()=>{const N={set(){},hit(){},boom(){},reset(){}};if(!window.THREE)return N;
+  const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=9;
+  const grp=new THREE.Group();grp.position.y=.9;sc.add(grp);
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0xffb067,wireframe:true}));
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.7,32,32),new THREE.MeshBasicMaterial({color:0xffb067,transparent:true,opacity:.55}));
+  grp.add(core,glow);
+  const pos=new Float32Array(2400);for(let i=0;i<2400;i++)pos[i]=(Math.random()-.5)*60;
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.05,color:0x9475ff}));sc.add(stars);
+  const sats=MINDS.slice(0,4).map((m,i)=>{const col=new THREE.Color(m[4]),r=2.8+i*.6,og=new THREE.Group();og.rotation.set(.5+i*.35,i*.9,0);
+    const mesh=new THREE.Mesh(new THREE.OctahedronGeometry(.3),new THREE.MeshBasicMaterial({color:col,wireframe:true}));
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.007,6,140),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.28}));ring.rotation.x=Math.PI/2;
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:col,transparent:true}));
+    og.add(ring,mesh,line);grp.add(og);return{id:m[0],mesh,line,r,a:i*Math.PI/2,lit:0}});
+  let S='idle',t=0,mx=0,my=0,pulse=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;document.body.style.setProperty('--x',e.clientX+'px');document.body.style.setProperty('--y',e.clientY+'px')});
+  const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();
+  (function loop(){requestAnimationFrame(loop);t+=.01;
+    const sp=S=='think'?3:S=='judge'?1.6:1,J=S=='judge';
+    core.rotation.y+=.004*sp*(J?3:1);core.rotation.x+=.002*sp;
+    glow.scale.setScalar(1+Math.sin(t*(J?8:2))*(J?.2:.05)+pulse);pulse*=.93;
+    sats.forEach(s=>{s.a+=.006*sp;const x=s.r*Math.cos(s.a),z=s.r*Math.sin(s.a);s.mesh.position.set(x,0,z);s.mesh.rotation.x+=.03;s.mesh.rotation.y+=.04;
+      s.mesh.scale.setScalar(1+s.lit*.7);const p=s.line.geometry.attributes.position;p.setXYZ(1,x,0,z);p.needsUpdate=true;
+      s.line.material.opacity=.1+.75*s.lit+(S=='think'&&!s.lit?.2*Math.abs(Math.sin(t*5+s.a)):0)});
+    stars.rotation.y+=.0004;grp.rotation.y+=(mx*1.5-grp.rotation.y)*.04;grp.rotation.x+=(my*.8-grp.rotation.x)*.04;
+    R.render(sc,cam)})();
+  return{set:v=>S=v,hit:(id,ok)=>{const s=sats.find(x=>x.id==id);if(s)s.lit=ok?1:0},boom:()=>pulse=1,reset:()=>sats.forEach(s=>s.lit=0)}})();
+
+/* ---------- console ---------- */
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md=s=>esc(s).replace(/```(\w*)\n([\s\S]*?)```/g,(_,l,c)=>`<pre><code>${c}</code></pre>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>');
+const setS=(id,s)=>{const c=$('c-'+id);if(c)c.dataset.s=s};
+const add=(h,cls)=>{const d=document.createElement('div');d.className='msg '+cls;d.dir='auto';d.innerHTML=h;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d};
+async function status(){try{(await(await fetch('/api/status')).json()).minds.forEach(m=>{const c=$('c-'+m.id);if(c)c.dataset.r=m.ready?'y':'n'})}catch{}}
+const post=q=>fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-access':localStorage.ac||''},body:JSON.stringify({message:q,mode:$('mode').value})});
+let busy=false,council=false,box=null;
+
+function forge(code){const f=document.createElement('div');f.className='forge';
+  f.innerHTML='<div class="fb"><span>APP FORGE · live preview</span><button class="g" data-a="d">Download .html</button><button class="g" data-a="f">Fullscreen</button><button class="g" data-a="c">Copy code</button></div><iframe sandbox="allow-scripts allow-forms allow-modals allow-popups" title="Generated app"></iframe>';
+  const fr=f.querySelector('iframe');fr.srcdoc=code;
+  f.onclick=e=>{const a=e.target.dataset.a;if(a=='d'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([code],{type:'text/html'}));l.download='saqrx-app-'+Date.now()+'.html';l.click()}
+    if(a=='f')fr.requestFullscreen&&fr.requestFullscreen();if(a=='c')navigator.clipboard.writeText(code)};
+  ms.appendChild(f);ms.scrollTop=ms.scrollHeight}
+
+function on(e){
+  if(e.t=='mode'){council=e.council;if(!council)['google','groq','deepseek'].forEach(i=>setS(i,''))}
+  if(e.t=='mind'){const r=e.r;setS(r.id,r.success?'done':'fail');GL.hit(r.id,r.success);
+    if(council){if(!box){box=document.createElement('div');ms.appendChild(box)}
+      const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div');
+      s.textContent=r.name+(r.success?' · proposal received':' · offline');s.style.color=(MINDS.find(m=>m[0]==r.id)||[])[4];
+      b.textContent=r.success?r.answer:r.error;b.dir='auto';d.append(s,b);box.appendChild(d)}}
+  if(e.t=='judge'){setS('claude','think');GL.set('judge');$('st').textContent='CLAUDE IS JUDGING…'}
+  if(e.t=='final'){const m=e.answer.match(/```html\s*\n([\s\S]*?)(?:```|$)/i),app=m&&m[1].length>200;
+    add(`<div class="tag">${e.judge?'FINAL VERDICT · CLAUDE':'ANSWER · CHATGPT'}</div>`+md(app?e.answer.replace(m[0],''):e.answer)+(e.note?`<div class="tag">${esc(e.note)}</div>`:''),'a');
+    if(app)forge(m[1]);GL.boom();GL.set('idle');if(e.judge)setS('claude','done');$('st').textContent='COMPLETE'}
+  if(e.t=='error')throw new Error(e.error)}
+
+async function run(){const q=$('q').value.trim();if(!q||busy)return;busy=true;$('go').disabled=true;$('q').value='';
+  if(ms.querySelector('.wl'))ms.innerHTML='';box=null;add(esc(q),'u');
+  MINDS.forEach(m=>setS(m[0],m[0]=='claude'?'':'think'));GL.reset();GL.set('think');$('st').textContent='COUNCIL THINKING…';
+  try{let r=await post(q);if(r.status==401){localStorage.ac=prompt('Access code')||'';r=await post(q)}
+    if(!r.ok)throw new Error((await r.json()).error||'Request failed');
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();ls.forEach(l=>l.trim()&&on(JSON.parse(l)))}
+  }catch(e){add('<div class="tag">SYSTEM ERROR</div>'+esc(e.message),'a');GL.set('idle');$('st').textContent='ERROR'}
+  busy=false;$('go').disabled=false;status()}
+$('go').onclick=run;
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+status();
+</script>
+</body>
+</html>
